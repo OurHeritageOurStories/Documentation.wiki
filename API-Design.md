@@ -1,9 +1,9 @@
 # Hierarchy of data
 
-Archive -> Collection -> Document -> Content
 
 <img src='https://g.gravizo.com/svg?
  digraph G {
+   rankdir=LR;
    archive [shape=box];
    collection [shape=box];
    document [shape=box];
