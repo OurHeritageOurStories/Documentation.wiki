@@ -18,3 +18,13 @@ The URLs consist of the original search parameter and the page number parameter 
 * Previous: greater of 1 and Current Page-1
 * Next: lesser of Number of Pages and Current Page+1
 * Last: Number of Pages
+
+
+# Tests and expected responses
+
+| Test | Response |
+| ---- | -------- |
+| No search term | Error |
+| No page number | Page 1 returned |
+| Search term not in database | Return empty list, page 1 |
+| Page number below 1 | Error |
