@@ -20,6 +20,8 @@ $A \cup (B \cap C) = (A \cup B) \cap (A \cup C)$
 
 If all of the members of a set, $A$, are also members of another set, $B$, we say $A$ is a subset of $B$ and use the notation $A \subseteq B$
 
+The reverse of this notation is $A \supset B$ which means that the set $A$ is a superset of $B$.
+
 A property, $p$,  is a characteristic that applies to a given set, X, and is defined through a function which maps members of the set to True (they have the property) or False (they do not). The notation for this is $p: X \to \[ true, false \] $
 
 # API notation
