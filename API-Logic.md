@@ -20,6 +20,8 @@ $A \cup (B \cap C) = (A \cup B) \cap (A \cup C)$
 
 If all of the members of a set, $A$, are also members of another set, $B$, we say $A$ is a subset of $B$ and use the notation $A \subseteq B$
 
+A property, $p$,  is a characteristic that applies to a given set, X, and is defined through a function which maps members of the set to True (they have the property) or False (they do not). The notation for this is $p: X \to \[ true, false \] $
+
 # API notation
 
 Specific to this API we will work with the following sets:
@@ -31,8 +33,17 @@ Specific to this API we will work with the following sets:
 | $D$ | The set of all documents |
 | $E$ | The set of all entities (actors, locations, events, objects) |
 
-There is an explicit hierarchical structure in the first three entries. Archives contain collections which contain documents.
+There is an explicit hierarchical structure in the first three entries (which we will call Hierarchical Entities when necessary). Archives contain collections which contain documents.
 
 Since each of the four sets $A, C, D, E$ are collections of different types of objects we will introduce some shorthand to keep the notation clean.
 
-For two sets $A_{1}, D$, $A_{1} \cap D$ is shorthand for $D \subseteq A_{1}$; i.e. the set of Documents contained in the Archives in the set $A_{1}$
+For two sets of different types (e.g.) $A_{1}, D$, the intersection $A_{1} \cap D$ is shorthand for $D \subseteq A_{1}$; i.e. the set of Documents contained in the Archives in the set $A_{1}$
+
+Where the two sets are of the same type the intersection (and union) are used as normal. Two sets of the same type will use the same capital letter but with different subscripts (e.g. $A_{1}, A_{2}$)
+
+Entities are a separate case as they may be related to any of Archives, Collections, Documents. For example, a document may have been written by a person, there may also be a collection of documents belonging to a person, and in exceptional cases an archive dedicated to a person.
+
+In linked data the Entities are related to the hierarchical entities but for the purposes of the API they will be modelled as properties. Again for the sake of clean notation we will use shorthand and the Intersection symbol between Hierarchical Entities and Entities will imply that the hierarchical entity has an entity as a property.
+
+As a more concrete example, if $E_{1}$ is the entity representing a location, then $A \cap E_{1}$ is the set of Archives with that location as a property (or linked to). This could be their physical address, or they are a local archive representing that location (a county archive, for example).
+
