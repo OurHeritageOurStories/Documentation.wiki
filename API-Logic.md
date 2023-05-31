@@ -37,6 +37,8 @@ There is an explicit hierarchical structure in the first three entries (which we
 
 Since each of the four sets $A, C, D, E$ are collections of different types of objects we will introduce some shorthand to keep the notation clean.
 
+Subsets of $A, C, D, E$ will be defined through properties, and will be named using subscripts: $A_{1}, A_{2}, C_{1}, ...$ etc.
+
 For two sets of different types (e.g.) $A_{1}, D$, the intersection $A_{1} \cap D$ is shorthand for $D \subseteq A_{1}$; i.e. the set of Documents contained in the Archives in the set $A_{1}$
 
 Where the two sets are of the same type the intersection (and union) are used as normal. Two sets of the same type will use the same capital letter but with different subscripts (e.g. $A_{1}, A_{2}$)
@@ -47,3 +49,18 @@ In linked data the Entities are related to the hierarchical entities but for the
 
 As a more concrete example, if $E_{1}$ is the entity representing a location, then $A \cap E_{1}$ is the set of Archives with that location as a property (or linked to). This could be their physical address, or they are a local archive representing that location (a county archive, for example).
 
+Since entities can be linked to any level of the hierarchy, the symbol $E$ will be shorthand for $E \cup (A \cap C \cap D)$
+
+## API Query Logic
+
+An API Query will be of the form:
+
+($A \cap A_{1} \cap ... ) \cap$
+
+$(C \cap C_{1} \cap ... ) \cap$
+
+$(D \cap D_{1} \cap ... ) \cap$
+
+$(E \cap E_{1} \cap ... ) $
+
+where the subsets $A{1} ..., C_{1} ... $ etc. are optional.
