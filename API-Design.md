@@ -22,12 +22,14 @@ Every entity has the following properties:
 
 Additionally, Locations and Events are complex objects having extra properties. Locations may have geographical coordinates, and events are associated with date ranges.
 
+The table summarises the properties.
+
 | Entity | Properties|
 | ------ | ------ |
-| Agent | name |
-| Place | name, coordinates |
-| Event | name, from date, to date |
-| Object | name |
+| Agent | name, subtype |
+| Place | name, subtype, coordinates |
+| Event | name, subtype, from date, to date |
+| Object | name, subtype |
 
 # API entity associations and examples
 
