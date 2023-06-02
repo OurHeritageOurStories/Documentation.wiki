@@ -1,5 +1,9 @@
 # Logic of the API
 
+<details>
+
+<summary>Introduction to Set notation</summary>
+
 ## Set notation
 
 The API logic will be described in Set notation due to its theoretical basis and compactness.
@@ -25,6 +29,8 @@ The reverse of this notation is $A \supset B$ which means that the set $A$ is a 
 A property, $p$,  is a characteristic that applies to a given set, X, and is defined through a function which maps members of the set to True (they have the property) or False (they do not). The notation for this is $p: X \to \[ true, false \] $
 
 We will use $p_{i}$ when defining and referencing properties.
+
+</details>
 
 # API notation
 
