@@ -61,7 +61,18 @@ As a more concrete example, if $E_{1}$ is the entity representing a specific loc
 
 Since entities can be linked to any level of the hierarchy, the symbol $E$ will be shorthand for $E \cup (A \cap C \cap D)$
 
+## Pictorial representation
 
+```mermaid
+graph TD;
+
+    Archive-->Collection;
+    Collection-->Document;
+    Archive-->Entity;
+    Collection-->Entity;
+    Document-->Entity;
+    Entity-->Entity;
+```
 
 ## API Query Logic
 
