@@ -1,5 +1,7 @@
-# Hierarchy of data
 
+## Hierarchy of data
+
+Project data follows a standard archival hierarchy: archives contain collections which contain documents which have content.
 
 ```mermaid
    graph LR
@@ -8,7 +10,17 @@
    document-->content;
 ```
 
-# API entities and filter properties
+## API entities and filter properties
+
+Linked Data generally consists of Entities which are linked through Relationships. Archive, Collections, and Documents are specific entity types related to the process of organising archived documents. The remainder of the entities in the data fall into four broad categories: Agent (person or organisation), Location (physical or virtual), Event, Object.
+
+Every entity has the following properties:
+* Identifier (unique)
+* Name
+* Entity Type (one of Archive, Collection, Document, Agent, Location, Event, Object)
+* Sub Type (derived from relationships in linked data)
+
+Additionally, Locations and Events are complex objects having extra properties. Locations may have geographical coordinates, and events are associated with date ranges.
 
 | Entity | Properties|
 | ------ | ------ |
