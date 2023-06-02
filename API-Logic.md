@@ -1,5 +1,3 @@
-# Logic of the API
-
 <details>
 
 <summary>Introduction to Set notation</summary>
