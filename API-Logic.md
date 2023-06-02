@@ -117,17 +117,20 @@ The API will return one of Archive, Collection, Document, Entity. For a query $Q
 ```
 Q1. Archives with name "X"
 ```
+```
+> $p_{1}$ is the property with name = "X"; $p_{2}$ is the property with type = "Location"; $E_{1} = E \cap p_{1} \cap p_{2}$
 
-$p_{1}$ is the property with name = "X"; $p_{2}$ is the property with type = "Location"; $E_{1} = E \cap p_{1} \cap p_{2}$
-
-The query returns $A_{1} = A \cap E_{1}$
+> The query returns $A_{1} = A \cap E_{1}$
+```
 
 ```
 Q2. Archives with documents created in year Y
 ```
 
-$p_{1}$ is the property with name = 'created' and date value = Y and type = "Event"; $E_{1} = E \cap p_{1}$
+```
+> $p_{1}$ is the property with name = 'created' and date value = Y and type = "Event"; $E_{1} = E \cap p_{1}$
 
-This returns Documents, $D_{1} = D \cap E_{1}$
+> This returns Documents, $D_{1} = D \cap E_{1}$
 
-The final query returns is $A \cap D_{1}$ which is the set of all Archives containing the documents in $D_{1}$
+> The final query returns $A \cap D_{1}$ which is the set of all Archives containing the documents in $D_{1}$
+```
