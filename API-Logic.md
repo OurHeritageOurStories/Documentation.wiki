@@ -24,6 +24,8 @@ The reverse of this notation is $A \supset B$ which means that the set $A$ is a 
 
 A property, $p$,  is a characteristic that applies to a given set, X, and is defined through a function which maps members of the set to True (they have the property) or False (they do not). The notation for this is $p: X \to \[ true, false \] $
 
+We will use $p_{i}$ when defining and referencing properties.
+
 # API notation
 
 Specific to this API we will work with the following sets:
@@ -35,7 +37,7 @@ Specific to this API we will work with the following sets:
 | $D$ | The set of all documents |
 | $E$ | The set of all entities (actors, locations, events, objects) |
 
-There is an explicit hierarchical structure in the first three entries (which we will call Hierarchical Entities when necessary). Archives contain collections which contain documents. When generalising to any hierarchical entity we will use the set $H$.
+There is an explicit hierarchical structure in the first three entries (which we will call Hierarchical Entities when necessary). Archives contain collections which contain documents. When generalising to any hierarchical entity we will use the set $H$, when generalising to all entities (i.e $H \cup E$) we will use $X$
 
 Since each of the four sets $A, C, D, E$ are collections of different types of objects we will introduce some shorthand to keep the notation clean.
 
@@ -49,9 +51,13 @@ Entities are a separate case as they may be related to any of Archives, Collecti
 
 In linked data the Entities are related to the hierarchical entities but for the purposes of the API they will be modelled as properties. Again for the sake of clean notation we will use shorthand and the Intersection symbol between Hierarchical Entities and Entities will imply that the hierarchical entity has an entity as a property.
 
-As a more concrete example, if $E_{1}$ is the entity representing a location, then $A \cap E_{1}$ is the set of Archives with that location as a property (or linked to). This could be their physical address, or they are a local archive representing that location (a county archive, for example).
+We will use the notation $X_{i} = X \cap p_{i}$ to mean the set of Entities which have the property $p_{i}"
+
+As a more concrete example, if $E_{1}$ is the entity representing a specific location, then $A \cap E_{1}$ is the set of Archives with that location as a property (i.e. archives linked/related to that location). This could be their physical address, or they are a local archive representing that location (a county archive, for example).
 
 Since entities can be linked to any level of the hierarchy, the symbol $E$ will be shorthand for $E \cup (A \cap C \cap D)$
+
+
 
 ## API Query Logic
 
@@ -91,10 +97,19 @@ $(A_{1} \cap E_{1}) \cup (C_{1} \cap E_{1}) \cup (D_{1} \cap E_{1})$
 The API will return one of Archive, Collection, Document, Entity. For a query $Q_{1}$ returning a response $R$ (where $R$ is in $A, C, D, E$), the final response will be $R \cap Q$. This is shorthand for $Q \subseteq R$.
 
 
-## Examples
+## Query Examples
 
 Q1. Archives with name "X"
 
-$A_{1}$ is the set of Archives with the property Name equal to "X". There are no other filters.
+$p_{1}$ is the property with name = "X"; $p_{2}$ is the property with type = "Location"; $E_{1} = E \cap p_{1} \cap p_{2}$
 
-The API query is therefore 
+The query returns $A_{1} = A \cap E_{1}$
+
+
+Q2. Archives with documents created in year Y
+
+$p_{1}$ is the property with name = 'created' and date value = Y and type = "Event"; $E_{1} = E \cap p_{1}$
+
+This returns Documents, $D_{1} = D \cap E_{1}$
+
+The final query returns is $A \cap D_{1}$ which is the set of all Archives containing the documents in $D_{1}$
