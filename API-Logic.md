@@ -47,7 +47,7 @@ Since each of the four sets $A, C, D, E$ are collections of different types of o
 
 Subsets of $A, C, D, E$ will be defined through properties, and will be named using subscripts: $A_{1}, A_{2}, C_{1}, ...$ etc.
 
-For two sets of different types (e.g.) $A_{1}, D$, the intersection $A_{1} \cap D$ is shorthand for $D \subseteq A_{1}$; i.e. the set of Documents contained in the Archives in the set $A_{1}$
+For two sets of different types (e.g.) $A_{1}, D$, the intersection $A_{1} \cap D$ is shorthand for $D \mid D \subseteq A_{1}$; i.e. the set of Documents contained in the Archives in the set $A_{1}$ ($\mid$ stands for "such that", so that statement can be read as "Documents such that the document is contained in the set of Archives, $A_{1}$")
 
 Where the two sets are of the same type the intersection (and union) are used as normal. Two sets of the same type will use the same capital letter but with different subscripts (e.g. $A_{1}, A_{2}$)
 
@@ -114,14 +114,17 @@ The API will return one of Archive, Collection, Document, Entity. For a query $Q
 
 ## Query Examples
 
+```
 Q1. Archives with name "X"
+```
 
 $p_{1}$ is the property with name = "X"; $p_{2}$ is the property with type = "Location"; $E_{1} = E \cap p_{1} \cap p_{2}$
 
 The query returns $A_{1} = A \cap E_{1}$
 
-
+```
 Q2. Archives with documents created in year Y
+```
 
 $p_{1}$ is the property with name = 'created' and date value = Y and type = "Event"; $E_{1} = E \cap p_{1}$
 
