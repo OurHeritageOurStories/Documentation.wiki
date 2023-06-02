@@ -1,18 +1,12 @@
 # Hierarchy of data
 
 
-<img src='https://g.gravizo.com/svg?
- digraph G {
-   rankdir=LR;
-   archive [shape=box];
-   collection [shape=box];
-   document [shape=box];
-   content [shape=box];
-   archive -> collection;
-   collection -> document;
-   document -> content;
- }
-'/>
+```mermaid
+   graph LR
+   archive-->collection;
+   collection-->document;
+   document-->content;
+```
 
 # API entities and filter properties
 
