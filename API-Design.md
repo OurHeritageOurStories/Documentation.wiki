@@ -31,9 +31,9 @@ The table summarises the properties.
 | Event | name, subtype, from date, to date |
 | Object | name, subtype |
 
-# API entity associations and examples
+Entities also have relationships between each other. Archives, Collections, and Documents have an implicit relationship between each other, but each of them also have relationships to Agents, Locations, Events and Objects. In turn, Agents have relations to Locations, Events and Objects, and other Agents. The intention of the API is not to surface deep relationships (for example, tracing family trees) so will not provide the facility for recursive query definitions.
 
-Each entity type may have properties which are one of the other entity types. Some examples are in the following table.
+Some examples of Entity-Entity relationships are shown in the following table:
 
 | . | Agent | Place | Event | Object |
 | ------- | ------- | ------- | ------- | ------- |
