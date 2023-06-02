@@ -1,6 +1,6 @@
 <details>
 
-<summary>Introduction to Set notation</summary>
+<summary><h2>Introduction to Set notation (click arrow to read)</h2></summary>
 
 ## Set notation
 
