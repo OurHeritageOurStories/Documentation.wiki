@@ -32,7 +32,7 @@ We will use $p_{i}$ when defining and referencing properties.
 
 </details>
 
-# API notation
+## API notation
 
 Specific to this API we will work with the following sets:
 
